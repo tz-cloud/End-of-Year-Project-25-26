@@ -1,8 +1,8 @@
 let customers, info;
 
 async function init(){
-  let link = "https://ubiquitous-guacamole-wvrrvgg65qpf9j59-8500.app.github.dev"; //replace with your Dev URL
-  let route= "/customers";
+  let link = "https://organic-telegram-x5v6w4g767p5h6px7-8300.app.github.dev";
+  let route= "/gemstone";
 
   info = await fetch(link+route);
   customers = await info.json();

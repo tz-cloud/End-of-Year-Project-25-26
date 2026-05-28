@@ -1,16 +1,16 @@
 let employees, info;
 
 async function init(){
-  let link = "https://ubiquitous-guacamole-wvrrvgg65qpf9j59-8500.app.github.dev"; //replace with your Dev URL
-  let route= "/employees";
+  let link = "https://organic-telegram-x5v6w4g767p5h6px7-8300.app.github.dev"; 
+  let route= "/hammer";
 
   info = await fetch(link+route);
-  employees = await info.json();
+  hammer = await info.json();
 
-  generateCards(employees);
+  generateCards(hammer);
 }
 
-function generateCards(employees){
+function generateCards(hammer){
   // Display info as a Modal
   let mainpanel = document.getElementById("centerpanel");
   mainpanel.innerHTML = ""; //clear out the container
@@ -19,42 +19,45 @@ function generateCards(employees){
   let text ="";
   let content ="";
    
-  for(let i=0; i<employees.length; i++){
-    let employee = employees[i]
+  for(let i=0; i<hammer.length; i++){
+    let hammer = hammer[i]
     // create HTML for Modal text
     text  = `<div class="card" >`
-    text += `<h3> Employee ID : ${employee.EmployeeId}</h3>`;
-    text += `<div> First Name : ${employee.FirstName}</div>`;
-    text += `<div> Last Name : ${employee.LastName}</div>`;
+    text += `<h3> Hammer ID : ${hammer.HammerId}</h3>`;
+    text += `<div> Hammer Name : ${hammer.HammerName}</div>`;
+    text += `<img src="hammer/${hammer.HammerImage}`;
+    text += `<p> Item Tag: ${hammer.ItemTag} </p>`;
+    text += `<p> Item Tag: ${hammer.RarityType} </p>`;
     text += `<hr>`;
     text += `</div>`;
     // create HTML for Modal content
     content  = `<div class="card" >`
-    content += `<p> City : ${employee.City}</p>`;
-    content += `<img src="cities/${employee.City}.PNG">`;
+    content += `<p> ${hammer.Description}</p>`;
+    content += `<div>How To Obtain: <br> ${hammer.ObtainMethod}</div>`;
     content += `<hr>`;
     content += `</div>`;
      // create Modal object while passing text & content
-    let modal = new Modal(text,content);
+    let modal = new FlipCard(text,content);
     modal.render("centerpanel"); // render Modal in container
   }  
 }
 
 function filter(){
-  let city = document.getElementById("city").value;
-  console.log(city);
+  let RarityType = document.getElementById("rarity").value;
+  console.log(RarityType);
 
-  let newEmployees = []; //create a list to add employees to
+  let newHammer = [];
   
-  for(let i=0; i<employees.length;i++){
-    let employee = employees[i] //get each employee
+  for(let i=0; i<hammer.length;i++){
+    let hammer = hammer[i] //get each employee
     
-    if( employee.City == city ) {
+    if( hammer.RarityType == RarityType) {
           //add to the list
-          newEmployees.push(employee);
+          newHammer.push(hammer);
     }
+    count++;
   }
   
-  console.log(`number found ${newEmployees.length}`)
-  generateCards(newEmployees);  
+  console.log(`number found ${newHammer.length}`)
+  generateCards(newHammer);  
 }
