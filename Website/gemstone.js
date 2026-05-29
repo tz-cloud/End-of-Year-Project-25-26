@@ -1,61 +1,60 @@
-let customers, info;
+let employees, info;
 
 async function init(){
-  let link = "https://organic-telegram-x5v6w4g767p5h6px7-8300.app.github.dev";
-  let route= "/gemstone";
+  let link = "https://ubiquitous-guacamole-wvrrvgg65qpf9j59-8500.app.github.dev"; //replace with your Dev URL
+  let route= "/employees";
 
   info = await fetch(link+route);
-  customers = await info.json();
-  console.log(customers);
+  employees = await info.json();
 
-  generateCards(customers);
+  generateCards(employees);
 }
 
-function generateCards(customers){
-  // Display info as Flip Cards
-  let centerpanel = document.getElementById("centerpanel");
-  centerpanel.innerHTML = ""; //clear out the container
-  
-  // initialize strings for front and back HTML content
-  let front ="";
-  let back ="";
+function generateCards(employees){
+  // Display info as a Modal
+  let mainpanel = document.getElementById("centerpanel");
+  mainpanel.innerHTML = ""; //clear out the container
 
-  for(let i=0; i<customers.length; i++){
-    let customer = customers[i]
-    // create HTML for Flip card front
-    front  = `<div class="card" >`;
-    front +=   `<h3> Customer ID : ${customer.CustomerId}</h3>`;
-    front +=   `<div> First Name : ${customer.FirstName}</div>`;
-    front +=   `<div> Last Name : ${customer.LastName}</div>`;
-    front +=   `<p> Email : ${customer.Email}</p>`;
-    front += `</div>`;    
-    // create HTML for Flip card back
-    back  = `<div class="card" >`;
-    back +=   `<div> Country : ${customer.Country}</div>`;
-    back +=   `<img src='countries/${customer.Country}.PNG'>`;
-    back +=   `<hr>`;
-    back += `</div>`;
-    // create Flip card object while passing front & back content
-    let card = new FlipCard(front,back);
-    card.render("centerpanel");// render Flip card in container
-  }
+  // initialize strings for modal text and HTML content
+  let text ="";
+  let content ="";
+   
+  for(let i=0; i<employees.length; i++){
+    let employee = employees[i]
+    // create HTML for Modal text
+    text  = `<div class="card" >`
+    text += `<h3> Employee ID : ${employee.EmployeeId}</h3>`;
+    text += `<div> First Name : ${employee.FirstName}</div>`;
+    text += `<div> Last Name : ${employee.LastName}</div>`;
+    text += `<hr>`;
+    text += `</div>`;
+    // create HTML for Modal content
+    content  = `<div class="card" >`
+    content += `<p> City : ${employee.City}</p>`;
+    content += `<img src="cities/${employee.City}.PNG">`;
+    content += `<hr>`;
+    content += `</div>`;
+     // create Modal object while passing text & content
+    let modal = new Modal(text,content);
+    modal.render("centerpanel"); // render Modal in container
+  }  
 }
 
 function filter(){
-  let country = document.getElementById("country").value;
-  console.log(country);
+  let city = document.getElementById("city").value;
+  console.log(city);
 
-  let customerList = []; //create a list to add customers to
+  let newEmployees = []; //create a list to add employees to
   
-  for(let i=0; i<customers.length;i++){
-    let customer = customers[i] //get each customer
+  for(let i=0; i<employees.length;i++){
+    let employee = employees[i] //get each employee
     
-    if( customer.Country == country ) {
+    if( employee.City == city ) {
           //add to the list
-          customerList.push(customer);
+          newEmployees.push(employee);
     }
   }
   
-  console.log(`number found ${customerList.length}`)
-  generateCards(customerList);  
+  console.log(`number found ${newEmployees.length}`)
+  generateCards(newEmployees);  
 }

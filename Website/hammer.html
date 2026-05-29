@@ -19,11 +19,11 @@
     <div>
       <!--  Header or Banner -->
       <div id="header">
-        <h1> Lesson 55 Classwork </h1>
+        <h1> FLEE THE FACILITY HAMMERS </h1>
       </div>
       <!--  nav bar -->
       <nav id='nav'>
-        <h2>Navigation - Employees Page</h2>
+        <h2>Navigation - Hammer Page</h2>
             <a href="index.html" class="button">HOME</a>   
             <a href="hammer.html" class="button">HAMMERS</a> 
             <a href="gemstone.html" class="button">GEMSTONES</a>
@@ -38,10 +38,18 @@
           
                    Left Panel
               <h4> Search for Hammers by Rarity </h4>
-              <input style="flex:2;text-align:right;" type="text" 
-                id="rarity" placeholder="Enter city" >  <br>      
-              <a class="button" onclick="filter()"> Search </a><br>
-              <h4 id="count"></h4>
+              <form>
+                <label for="rarity">Choose rarity:</label>
+                <select id="rarity" name="rarity">
+                  <option value="common">Common</option>
+                  <option value="rare">Rare</option>
+                  <option value="epic">Epic</option>
+                  <option value="legendary">Legendary</option>
+                  <option value="unique">Unique</option>
+                  <option value="elusive">Elusive</option>
+                </select>
+                <input type="submit">
+              </form>
             </div>
           </div>
         </div>

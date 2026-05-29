@@ -1,63 +1,61 @@
-let employees, info;
+let customers, info;
 
 async function init(){
-  let link = "https://organic-telegram-x5v6w4g767p5h6px7-8300.app.github.dev"; 
-  let route= "/hammer";
+  let link = "https://ubiquitous-guacamole-wvrrvgg65qpf9j59-8500.app.github.dev"; //replace with your Dev URL
+  let route= "/customers";
 
   info = await fetch(link+route);
-  hammer = await info.json();
+  customers = await info.json();
+  console.log(customers);
 
-  generateCards(hammer);
+  generateCards(customers);
 }
 
-function generateCards(hammer){
-  // Display info as a Modal
-  let mainpanel = document.getElementById("centerpanel");
-  mainpanel.innerHTML = ""; //clear out the container
+function generateCards(customers){
+  // Display info as Flip Cards
+  let centerpanel = document.getElementById("centerpanel");
+  centerpanel.innerHTML = ""; //clear out the container
+  
+  // initialize strings for front and back HTML content
+  let front ="";
+  let back ="";
 
-  // initialize strings for modal text and HTML content
-  let text ="";
-  let content ="";
-   
-  for(let i=0; i<hammer.length; i++){
-    let hammer = hammer[i]
-    // create HTML for Modal text
-    text  = `<div class="card" >`
-    text += `<h3> Hammer ID : ${hammer.HammerId}</h3>`;
-    text += `<div> Hammer Name : ${hammer.HammerName}</div>`;
-    text += `<img src="hammer/${hammer.HammerImage}`;
-    text += `<p> Item Tag: ${hammer.ItemTag} </p>`;
-    text += `<p> Item Tag: ${hammer.RarityType} </p>`;
-    text += `<hr>`;
-    text += `</div>`;
-    // create HTML for Modal content
-    content  = `<div class="card" >`
-    content += `<p> ${hammer.Description}</p>`;
-    content += `<div>How To Obtain: <br> ${hammer.ObtainMethod}</div>`;
-    content += `<hr>`;
-    content += `</div>`;
-     // create Modal object while passing text & content
-    let modal = new FlipCard(text,content);
-    modal.render("centerpanel"); // render Modal in container
-  }  
+  for(let i=0; i<customers.length; i++){
+    let customer = customers[i]
+    // create HTML for Flip card front
+    front  = `<div class="card" >`;
+    front +=   `<h3> Customer ID : ${customer.CustomerId}</h3>`;
+    front +=   `<div> First Name : ${customer.FirstName}</div>`;
+    front +=   `<div> Last Name : ${customer.LastName}</div>`;
+    front +=   `<p> Email : ${customer.Email}</p>`;
+    front += `</div>`;    
+    // create HTML for Flip card back
+    back  = `<div class="card" >`;
+    back +=   `<div> Country : ${customer.Country}</div>`;
+    back +=   `<img src='countries/${customer.Country}.PNG'>`;
+    back +=   `<hr>`;
+    back += `</div>`;
+    // create Flip card object while passing front & back content
+    let card = new FlipCard(front,back);
+    card.render("centerpanel");// render Flip card in container
+  }
 }
 
 function filter(){
-  let RarityType = document.getElementById("rarity").value;
-  console.log(RarityType);
+  let country = document.getElementById("country").value;
+  console.log(country);
 
-  let newHammer = [];
+  let customerList = []; //create a list to add customers to
   
-  for(let i=0; i<hammer.length;i++){
-    let hammer = hammer[i] //get each employee
+  for(let i=0; i<customers.length;i++){
+    let customer = customers[i] //get each customer
     
-    if( hammer.RarityType == RarityType) {
+    if( customer.Country == country ) {
           //add to the list
-          newHammer.push(hammer);
+          customerList.push(customer);
     }
-    count++;
   }
   
-  console.log(`number found ${newHammer.length}`)
-  generateCards(newHammer);  
+  console.log(`number found ${customerList.length}`)
+  generateCards(customerList);  
 }
