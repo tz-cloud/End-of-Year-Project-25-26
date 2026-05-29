@@ -1,17 +1,17 @@
-let customers, info;
+let hammer, info;
 
 async function init(){
-  let link = "https://ubiquitous-guacamole-wvrrvgg65qpf9j59-8500.app.github.dev"; //replace with your Dev URL
-  let route= "/customers";
+  let link = "https://organic-telegram-x5v6w4g767p5h6px7-8300.app.github.dev"; //replace with your Dev URL
+  let route= "/hammer";
 
   info = await fetch(link+route);
-  customers = await info.json();
-  console.log(customers);
+  hammer = await info.json();
+  console.log(hammer);
 
-  generateCards(customers);
+  generateCards(hammer);
 }
 
-function generateCards(customers){
+function generateCards(hammer){
   // Display info as Flip Cards
   let centerpanel = document.getElementById("centerpanel");
   centerpanel.innerHTML = ""; //clear out the container
@@ -20,19 +20,19 @@ function generateCards(customers){
   let front ="";
   let back ="";
 
-  for(let i=0; i<customers.length; i++){
-    let customer = customers[i]
+  for(let i=0; i<hammer.length; i++){
+    let hammer = hammer[i]
     // create HTML for Flip card front
     front  = `<div class="card" >`;
-    front +=   `<h3> Customer ID : ${customer.CustomerId}</h3>`;
-    front +=   `<div> First Name : ${customer.FirstName}</div>`;
-    front +=   `<div> Last Name : ${customer.LastName}</div>`;
-    front +=   `<p> Email : ${customer.Email}</p>`;
+    front +=   `<h3> Hammer ID : ${hammer.HammerId}</h3>`;
+    front +=   `<div> Hammer Name : ${hammer.HammerName}</div>`;
+    front +=   `<div> Item Tag : ${hammer.ItemTag}</div>`;
+    front +=   `<p> Rarity : ${hammer.RarityType}</p>`;
     front += `</div>`;    
     // create HTML for Flip card back
     back  = `<div class="card" >`;
-    back +=   `<div> Country : ${customer.Country}</div>`;
-    back +=   `<img src='countries/${customer.Country}.PNG'>`;
+    back +=   `<div> Description : ${hammer.Description}</div>`;
+    back +=   `<img src='hammer/${hammer.HammerImage}'>`;
     back +=   `<hr>`;
     back += `</div>`;
     // create Flip card object while passing front & back content
@@ -42,20 +42,20 @@ function generateCards(customers){
 }
 
 function filter(){
-  let country = document.getElementById("country").value;
-  console.log(country);
+  let rarity = document.getElementById("rarity").value;
+  console.log(rarity);
 
-  let customerList = []; //create a list to add customers to
+  let hammerList = []; //create a list to add customers to
   
-  for(let i=0; i<customers.length;i++){
-    let customer = customers[i] //get each customer
+  for(let i=0; i<hammer.length;i++){
+    let hammer = hammer[i] //get each customer
     
-    if( customer.Country == country ) {
+    if( hammer.RarityType == rarity ) {
           //add to the list
-          customerList.push(customer);
+          hammerList.push(hammer);
     }
   }
   
-  console.log(`number found ${customerList.length}`)
-  generateCards(customerList);  
+  console.log(`number found ${hammerList.length}`)
+  generateCards(hammerList);  
 }
