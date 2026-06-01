@@ -37,11 +37,17 @@
             <div>
           
                    Left Panel
-              <h4> Search for customer by country
-              </h4>
-              <input style="flex:2;text-align:right;" type="text" 
-                id="country" placeholder="Enter country" >        
-              <a class="button" onclick="filter()"> Search </a><br>
+              <h4> Search for Gemstones by Rarity </h4>
+                <label>Choose Rarity:</label>
+                <select id="rarity" name="rarity">
+                  <option value="Common">Common</option>
+                  <option value="Rare">Rare</option>
+                  <option value="Epic">Epic</option>
+                  <option value="Legendary">Legendary</option>
+                  <option value="Unique">Unique</option>
+                  <option value="Elusive">Elusive</option>
+                </select>
+                <input type="submit" onclick="filter()" value="Submit">
             </div>
           </div>
         </div>

@@ -41,6 +41,7 @@ function generateCards(hammers){
   }
 }
 
+//filter rarity
 function filter(){
   let rarity = document.getElementById("rarity").value;
   console.log(rarity);
@@ -60,6 +61,7 @@ function filter(){
   generateCards(hammersList);  
 }
 
+//filter name
 function filter1(){
   let name = document.getElementById("name").value;
   console.log(name);

@@ -43,15 +43,15 @@ function generateCards(gemstone){
 }
 
 function filter(){
-  //let city = document.getElementById("city").value;
-  //console.log(city);
+  let rarity = document.getElementById("rarity").value;
+  console.log(rarity);
 
   let gemstoneList = []; //create a list to add employees to
   
   for(let i=0; i<gemstone.length;i++){
     let gem = gemstone[i] //get each employee
     
-    if( gem.City == city ) {
+    if( gem.RarityType == rarity ) {
           //add to the list
           gemstoneList.push(gemstone);
     }
@@ -60,3 +60,4 @@ function filter(){
   console.log(`number found ${gemstoneList.length}`)
   generateCards(gemstoneList);  
 }
+
