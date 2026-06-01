@@ -38,18 +38,25 @@
           
                    Left Panel
               <h4> Search for Hammers by Rarity </h4>
-              <form>
-                <label for="rarity">Choose rarity:</label>
+                <label>Choose Rarity:</label>
                 <select id="rarity" name="rarity">
-                  <option value="common">Common</option>
-                  <option value="rare">Rare</option>
-                  <option value="epic">Epic</option>
-                  <option value="legendary">Legendary</option>
-                  <option value="unique">Unique</option>
-                  <option value="elusive">Elusive</option>
+                  <option value="Common">Common</option>
+                  <option value="Rare">Rare</option>
+                  <option value="Epic">Epic</option>
+                  <option value="Legendary">Legendary</option>
+                  <option value="Unique">Unique</option>
+                  <option value="Elusive">Elusive</option>
                 </select>
-                <input type="submit">
-              </form>
+                <input type="submit" onclick="filter()" value="Submit">
+
+                <hr>
+
+                <h4> Search for Hammers by Name </h4>
+                <input style="flex:2;text-align:right;" type="text" 
+                id="name" placeholder="Enter name" >        
+              <a class="button" onclick="filter1()"> Search </a><br>
+
+
             </div>
           </div>
         </div>

@@ -1,17 +1,17 @@
-let hammer, info;
+let hammers, info;
 
 async function init(){
   let link = "https://organic-telegram-x5v6w4g767p5h6px7-8300.app.github.dev"; //replace with your Dev URL
   let route= "/hammer";
 
   info = await fetch(link+route);
-  hammer = await info.json();
-  console.log(hammer);
+  hammers = await info.json();
+  console.log(hammers);
 
-  generateCards(hammer);
+  generateCards(hammers);
 }
 
-function generateCards(hammer){
+function generateCards(hammers){
   // Display info as Flip Cards
   let centerpanel = document.getElementById("centerpanel");
   centerpanel.innerHTML = ""; //clear out the container
@@ -20,19 +20,19 @@ function generateCards(hammer){
   let front ="";
   let back ="";
 
-  for(let i=0; i<hammer.length; i++){
-    let hammer = hammer[i]
+  for(let i=0; i<hammers.length; i++){
+    let hammer = hammers[i]
     // create HTML for Flip card front
     front  = `<div class="card" >`;
     front +=   `<h3> Hammer ID : ${hammer.HammerId}</h3>`;
-    front +=   `<div> Hammer Name : ${hammer.HammerName}</div>`;
-    front +=   `<div> Item Tag : ${hammer.ItemTag}</div>`;
+    front +=   `<div> Hammer Name : ${hammer.HammerName}</div> <br>`;
+    front +=   `<div> Item Tag : ${hammer.ItemTag}</div>`; //change database to add N/A for all empty 
     front +=   `<p> Rarity : ${hammer.RarityType}</p>`;
     front += `</div>`;    
     // create HTML for Flip card back
     back  = `<div class="card" >`;
-    back +=   `<div> Description : ${hammer.Description}</div>`;
     back +=   `<img src='hammer/${hammer.HammerImage}'>`;
+    back +=   `<div> Description : ${hammer.Description}</div>`;
     back +=   `<hr>`;
     back += `</div>`;
     // create Flip card object while passing front & back content
@@ -45,17 +45,36 @@ function filter(){
   let rarity = document.getElementById("rarity").value;
   console.log(rarity);
 
-  let hammerList = []; //create a list to add customers to
+  let hammersList = []; //create a list to add customers to
   
-  for(let i=0; i<hammer.length;i++){
-    let hammer = hammer[i] //get each customer
+  for(let i=0; i<hammers.length;i++){
+    let hammer = hammers[i] //get each customer
     
     if( hammer.RarityType == rarity ) {
           //add to the list
-          hammerList.push(hammer);
+          hammersList.push(hammer);
     }
   }
   
-  console.log(`number found ${hammerList.length}`)
-  generateCards(hammerList);  
+  console.log(`number found ${hammersList.length}`)
+  generateCards(hammersList);  
+}
+
+function filter1(){
+  let name = document.getElementById("name").value;
+  console.log(name);
+
+  let hammersList = []; //create a list to add customers to
+  
+  for(let i=0; i<hammers.length;i++){
+    let hammer = hammers[i] //get each customer
+    
+    if( hammer.HammerName == name ) {
+          //add to the list
+          hammersList.push(hammer);
+    }
+  }
+  
+  console.log(`number found ${hammersList.length}`)
+  generateCards(hammersList);  
 }

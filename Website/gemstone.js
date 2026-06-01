@@ -1,16 +1,17 @@
-let employees, info;
+let gemstone, info;
 
 async function init(){
   let link = "https://organic-telegram-x5v6w4g767p5h6px7-8300.app.github.dev"; //replace with your Dev URL
   let route= "/gemstone";
 
   info = await fetch(link+route);
-  employees = await info.json();
+  gemstone = await info.json();
+  console.log(gemstone);
 
-  generateCards(employees);
+  generateCards(gemstone);
 }
 
-function generateCards(employees){
+function generateCards(gemstone){
   // Display info as a Modal
   let mainpanel = document.getElementById("centerpanel");
   mainpanel.innerHTML = ""; //clear out the container
@@ -19,19 +20,20 @@ function generateCards(employees){
   let text ="";
   let content ="";
    
-  for(let i=0; i<employees.length; i++){
-    let employee = employees[i]
+  for(let i=0; i<gemstone.length; i++){
+    let gem = gemstone[i]
     // create HTML for Modal text
     text  = `<div class="card" >`
-    text += `<h3> Employee ID : ${employee.EmployeeId}</h3>`;
-    text += `<div> First Name : ${employee.FirstName}</div>`;
-    text += `<div> Last Name : ${employee.LastName}</div>`;
+    text += `<h3> Employee ID : ${gem.GemstoneId}</h3>`;
+    text += `<div> Gemstone Name : ${gem.GemstoneName}</div>`;
+    text += `<div> Item Tag : ${gem.ItemTag}</div>`;
+    text +=   `<p> Rarity : ${gem.RarityType}</p>`;
     text += `<hr>`;
     text += `</div>`;
     // create HTML for Modal content
     content  = `<div class="card" >`
-    content += `<p> City : ${employee.City}</p>`;
-    content += `<img src="cities/${employee.City}.PNG">`;
+    content +=   `<img src='gemstone/${gem.GemstoneImage}'>`;
+    content +=   `<div> Description : ${gem.Description}</div>`;
     content += `<hr>`;
     content += `</div>`;
      // create Modal object while passing text & content
@@ -41,20 +43,20 @@ function generateCards(employees){
 }
 
 function filter(){
-  let city = document.getElementById("city").value;
-  console.log(city);
+  //let city = document.getElementById("city").value;
+  //console.log(city);
 
-  let newEmployees = []; //create a list to add employees to
+  let gemstoneList = []; //create a list to add employees to
   
-  for(let i=0; i<employees.length;i++){
-    let employee = employees[i] //get each employee
+  for(let i=0; i<gemstone.length;i++){
+    let gem = gemstone[i] //get each employee
     
-    if( employee.City == city ) {
+    if( gem.City == city ) {
           //add to the list
-          newEmployees.push(employee);
+          gemstoneList.push(gemstone);
     }
   }
   
-  console.log(`number found ${newEmployees.length}`)
-  generateCards(newEmployees);  
+  console.log(`number found ${gemstoneList.length}`)
+  generateCards(gemstoneList);  
 }
