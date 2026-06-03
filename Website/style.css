@@ -37,13 +37,12 @@ ul li a:hover {
   background-color:#0e0f10;
   color:white;
 }
-
 #header{
+  background-image:url("images/banner.webp");
   text-align: center;
   justify-items:center;
   padding: 90px;
   border: solid 2px black;
-  background-image:url("images/banner.webp");
 }
 #header h1{
   font-weight: bold;
@@ -65,14 +64,15 @@ ul li a:hover {
   text-align: center;
   border: solid 2px black;
   min-height:500px;
-  background-image: url(images/filter.gif);
-}
+  background-image: url(images/filter.gif);}
 #banner1{
   background-image:url("images/panel.jpg");
   background-size: cover;
+  background-position:center;
 }
 #banner2{
   background-image:url("images/panel1.jpg");
+  background-size: cover;
 }
 #centerpanel{
   flex:5;
@@ -139,6 +139,9 @@ ul li a:hover {
   height:100px;
   border-radius: 10px;;
   border: solid black 6px;
+}
+.info h3{
+  color:#c6180f;
 }
 .filter{
   background-color:rgba(0, 0, 0, 0.766);
