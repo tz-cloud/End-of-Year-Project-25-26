@@ -23,17 +23,16 @@ function generateCards(gemstone){
   for(let i=0; i<gemstone.length; i++){
     let gem = gemstone[i]
     // create HTML for Modal text
-    text  = `<div class="card" >`
-    text += `<h3> Employee ID : ${gem.GemstoneId}</h3>`;
-    text += `<div> Gemstone Name : ${gem.GemstoneName}</div>`;
-    text += `<div> Item Tag : ${gem.ItemTag}</div>`;
-    text +=   `<p> Rarity : ${gem.RarityType}</p>`;
+    text  = `<div class="card" >`;
+    text += `<h3> Gemstone Name : <br> ${gem.GemstoneName}</h3>`;
+    text +=   `<img src='gemstone/${gem.GemstoneImage}'>`;
     text += `<hr>`;
     text += `</div>`;
     // create HTML for Modal content
     content  = `<div class="card" >`
-    content +=   `<img src='gemstone/${gem.GemstoneImage}'>`;
-    content +=   `<div> Description : ${gem.Description}</div>`;
+    content += `<h3 style="color:rgb(223, 190, 0);" > Item Tag : ${gem.ItemTag}</h3>`;
+    content +=  `<h3 style="color:orange";> Rarity : ${gem.RarityType}</h3>`;
+    content +=   `<span style="font-weight:bold;"> Description: </span> <br> <p>${gem.Description}</p>`;
     content += `<hr>`;
     content += `</div>`;
      // create Modal object while passing text & content
@@ -46,14 +45,31 @@ function filter(){
   let rarity = document.getElementById("rarity").value;
   console.log(rarity);
 
-  let gemstoneList = []; //create a list to add employees to
-  
+  let gemstoneList = []; 
   for(let i=0; i<gemstone.length;i++){
-    let gem = gemstone[i] //get each employee
+    let gem = gemstone[i];
     
     if( gem.RarityType == rarity ) {
           //add to the list
-          gemstoneList.push(gemstone);
+          gemstoneList.push(gem);
+    }
+  }
+  
+  console.log(`number found ${gemstoneList.length}`)
+  generateCards(gemstoneList);  
+}
+
+function filter1(){
+  let tag = document.getElementById("tag").value;
+  console.log(tag);
+
+  let gemstoneList = []; 
+  for(let i=0; i<gemstone.length;i++){
+    let gem = gemstone[i];
+    
+    if( gem.ItemTag == tag ) {
+          //add to the list
+          gemstoneList.push(gem);
     }
   }
   

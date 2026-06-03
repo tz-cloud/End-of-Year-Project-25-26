@@ -19,25 +19,26 @@
     <div>
       <!--  Header or Banner -->
       <div id="header">
-        <h1> FLEE THE FACILITY HAMMERS </h1>
+        <h1> FLEE THE FACILITY </h1>
       </div>
       <!--  nav bar -->
       <nav id='nav'>
-        <h2>Navigation - Hammer Page</h2>
-            <a href="index.html" class="button">HOME</a>   
-            <a href="hammer.html" class="button">HAMMERS</a> 
-            <a href="gemstone.html" class="button">GEMSTONES</a>
-
+        <h2>NAVIGATION - HAMMERS</h2>
+        <ul>
+            <li> <a href="index.html">HOME</a> </li>  
+            <li> <a href="hammer.html">HAMMERS</a> </li> 
+            <li> <a href="gemstone.html">GEMSTONES</a> </li>
+        </ul>
       </nav>
+
+      <h4> This page contains flip cards of hammers which can be filtered for rarity or the item tag through a dropdown menu.</h4>
       
       <div class="container">
         
         <div class='panel'>
           <div class="container filter">
             <div>
-          
-                   Filter Panel
-              <h4> Search for Hammers by Rarity </h4>
+              <h4> Search for Hammers by <span style="color:rgb(251, 155, 31)"> Rarity</span></h4>
                 <label>Choose Rarity:</label>
                 <select id="rarity" name="rarity">
                   <option value="Common">Common</option>
@@ -51,28 +52,33 @@
 
                 <hr>
 
-                <h4> Search for Hammers by Name </h4>
-                <input style="flex:2;text-align:right;" type="text" 
-                id="name" placeholder="Enter name" >        
-              <a class="button" onclick="filter1()"> Search </a><br>
-
-
+                <h4> Search for Hammers by <span style="color:gold;"> Item Tag </span> </h4>
+                <label>Choose Item tag:</label>
+                <select id="tag" name="tag">
+                  <option value="Merchandise Store">Merchandise Store</option>
+                  <option value="Anniversary">Anniversary</option>
+                  <option value="Christmas">Christmas</option>
+                  <option value="Halloween">Halloween</option>
+                  <option value="Autumn">Autumn</option>
+                  <option value="Valentine's">Valentine's</option>
+                  <option value="Lunar New Year">Lunar New Year</option>
+                  <option value="St. Patrick's Day">St. Patrick's Day</option>
+                  <option value="Easter">Easter</option>
+                  <option value="Spring">Spring</option>
+                  <option value="Summer">Summer</option>
+                </select>
+                <input type="submit" onclick="filter1()" value="Submit">
             </div>
           </div>
         </div>
         
-        <div id='centerpanel' class='container'>
-          Center Panel
-        </div>
-        
-        <div class='panel'>
-          Right Panel
-        </div>
-        
+        <div id='centerpanel' class='container'> </div>
       </div>
 
       <div id='foot'>
         <h3> Footer </h3>
+        <a href="https://flee-the-facility.fandom.com/wiki/Hammers" target="_blank">Hammers</a>
+        <a href="https://flee-the-facility.fandom.com/wiki/Gemstones" target="_blank">Gemstones</a>
       </div>
 
     </div>

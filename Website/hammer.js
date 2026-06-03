@@ -24,15 +24,14 @@ function generateCards(hammers){
     let hammer = hammers[i]
     // create HTML for Flip card front
     front  = `<div class="card" >`;
-    front +=   `<h3> Hammer ID : ${hammer.HammerId}</h3>`;
-    front +=   `<div> Hammer Name : ${hammer.HammerName}</div> <br>`;
-    front +=   `<div> Item Tag : ${hammer.ItemTag}</div>`; //change database to add N/A for all empty 
-    front +=   `<p> Rarity : ${hammer.RarityType}</p>`;
+    front +=   `<h3> Hammer Name: <br> ${hammer.HammerName}</h3>`;
+    front +=   `<img src='hammer/${hammer.HammerImage}'>`;
     front += `</div>`;    
     // create HTML for Flip card back
     back  = `<div class="card" >`;
-    back +=   `<img src='hammer/${hammer.HammerImage}'>`;
-    back +=   `<div> Description : ${hammer.Description}</div>`;
+    back +=   `<h3 style="color:rgb(223, 190, 0);" > Item Tag: ${hammer.ItemTag}</h3>`; 
+    back +=   `<h3 style="color:orange";> Rarity: ${hammer.RarityType}</h3>`;
+    back +=   `<span style="font-weight:bold";> Description: </span> <br> <p>${hammer.Description}</p>`;
     back +=   `<hr>`;
     back += `</div>`;
     // create Flip card object while passing front & back content
@@ -49,7 +48,7 @@ function filter(){
   let hammersList = []; //create a list to add customers to
   
   for(let i=0; i<hammers.length;i++){
-    let hammer = hammers[i] //get each customer
+    let hammer = hammers[i]; //get each customer
     
     if( hammer.RarityType == rarity ) {
           //add to the list
@@ -63,15 +62,15 @@ function filter(){
 
 //filter name
 function filter1(){
-  let name = document.getElementById("name").value;
-  console.log(name);
+  let tag = document.getElementById("tag").value;
+  console.log(tag);
 
   let hammersList = []; //create a list to add customers to
   
   for(let i=0; i<hammers.length;i++){
     let hammer = hammers[i] //get each customer
     
-    if( hammer.HammerName == name ) {
+    if( hammer.ItemTag == tag ) {
           //add to the list
           hammersList.push(hammer);
     }
