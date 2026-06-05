@@ -24,7 +24,7 @@ function generateCards(gemstone){
     let gem = gemstone[i]
     // create HTML for Modal text
     text  = `<div class="card" >`;
-    text += `<h3> Gemstone Name : <br> ${gem.GemstoneName}</h3>`;
+    text += `<h3> ${gem.GemstoneName}</h3>`;
     text +=   `<img src='gemstone/${gem.GemstoneImage}'>`;
     text += `<hr>`;
     text += `</div>`;

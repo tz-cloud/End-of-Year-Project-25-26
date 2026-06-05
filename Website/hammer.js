@@ -24,7 +24,7 @@ function generateCards(hammers){
     let hammer = hammers[i]
     // create HTML for Flip card front
     front  = `<div class="card" >`;
-    front +=   `<h3> Hammer Name: <br> ${hammer.HammerName}</h3>`;
+    front +=   `<h3> ${hammer.HammerName}</h3>`;
     front +=   `<img src='hammer/${hammer.HammerImage}'>`;
     front += `</div>`;    
     // create HTML for Flip card back
